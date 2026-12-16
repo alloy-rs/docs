@@ -27,3 +27,17 @@ async fn main() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 ```
+
+### Check a balance at a historical block
+
+An Ethereum node can retain block headers after pruning historical account state. To check whether the endpoint you pass to `connect_http` can serve an old balance, set `RPC_URL` to that endpoint and run this request with curl 7.76 or later.
+
+This example queries Ethereum mainnet at block 16,000,000 (`0xf42400`). Replace the address and hexadecimal block number with the ones your application needs.
+
+```sh
+curl --fail-with-body --silent --show-error "$RPC_URL" \
+  --header 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"eth_getBalance","params":["0x000000000000000000000000000000000000dEaD","0xf42400"]}'
+```
+
+Look for a hexadecimal balance in the JSON-RPC `result`. If the endpoint reports unavailable state, check its historical coverage for that block and retry the same request against an endpoint with the required coverage.
