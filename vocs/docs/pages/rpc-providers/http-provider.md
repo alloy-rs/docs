@@ -28,11 +28,11 @@ async fn main() -> Result<(), Box<dyn Error>> {
 }
 ```
 
-### Check Historical State
+### Check a balance at a historical block
 
-An Ethereum Mainnet endpoint can retain block headers and prune historical account state. If your application reads a balance at an older block, verify that the endpoint serves account state at that block.
+An Ethereum node can retain block headers after pruning historical account state. To check whether the endpoint you pass to `connect_http` can serve an old balance, set `RPC_URL` to that endpoint and run this request with curl 7.76 or later.
 
-The [Chain.Love Ethereum API directory](https://eth.chain.love/toolbox/apis) lists providers with reported archive support. Set `RPC_URL` to the endpoint you plan to use with `connect_http`. Run this check with the account and block your application needs. This example queries block 16,000,000 (`0xf42400`).
+This example queries Ethereum mainnet at block 16,000,000 (`0xf42400`). Replace the address and hexadecimal block number with the ones your application needs.
 
 ```sh
 curl --fail-with-body --silent --show-error "$RPC_URL" \
