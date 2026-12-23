@@ -5,3 +5,6 @@
 - [Retry-backoff layer](/examples/layers/retry_layer)
 - [Fallback layer](/examples/layers/fallback_layer)
 - [Delay layer](/examples/layers/delay_layer)
+
+The fallback layer handles failover inside a single client. To share failover and caching across
+services, point `RPC_URL` at a self-hosted JSON-RPC proxy such as [eRPC](https://github.com/erpc/erpc).
